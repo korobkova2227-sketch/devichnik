@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Как хорошо ты знаешь жениха?</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Comfortaa:wght@300;400;500;600&family=Marck+Script&family=Quicksand:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #1c1c1c;
+    --ink-soft: #4d4d4d;
+    --paper: #ffffff;
+    --paper-2: #f6f6f6;
+    --soft: #e8e8e8;
+    --line: #d6d6d6;
+    --line-dark: #aaaaaa;
+    --accent: #2a2a2a;
+    --ok: #2e7d46;
+    --ok-bg: #eaf5ed;
+    --no: #c0392b;
+    --no-bg: #fbeae8;
+  }
+
+- { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body {
+background: var(–paper);
+color: var(–ink);
+font-family: ‘Quicksand’, sans-serif;
+font-weight: 400;
+-webkit-font-smoothing: antialiased;
+overscroll-behavior: none;
+}
+
+body {
+min-height: 100vh;
+min-height: 100dvh;
+display: flex;
+flex-direction: column;
+padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+background-image:
+radial-gradient(circle at 12% 8%, rgba(0,0,0,.025), transparent 42%),
+radial-gradient(circle at 88% 92%, rgba(0,0,0,.025), transparent 44%);
+position: relative;
+}
+
+.stage {
+flex: 1;
+display: flex;
+align-items: center;
+justify-content: center;
+padding: 30px 24px 46px;
+width: 100%;
+max-width: 520px;
+margin: 0 auto;
+position: relative;
+z-index: 2;
+}
+
+.screen { width: 100%; display: none; animation: rise .7s cubic-bezier(.22,.61,.36,1) both; }
+.screen.active { display: block; }
+
+@keyframes rise {
+from { opacity: 0; transform: translateY(16px); }
+to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes floaty {
+0%,100% { transform: translateY(0) rotate(var(–rot,0deg)); }
+50%     { transform: translateY(-9px) rotate(var(–rot,0deg)); }
+}
+
+/* ––––– Ambient floating petals (mono) ––––– */
+.petals { position: fixed; inset: 0; pointer-events: none; z-index: 1; overflow: hidden; }
+.petal {
+position: absolute;
+font-size: 17px;
+color: #000;
+opacity: .07;
+animation: floaty 7.5s ease-in-out infinite;
+}
+.petal:nth-child(1){ top:9%;  left:8%;  –rot:-12deg; animation-delay:0s;   font-size:15px;}
+.petal:nth-child(2){ top:18%; right:9%; –rot:14deg;  animation-delay:1.4s; font-size:20px;}
+.petal:nth-child(3){ top:46%; left:5%;  –rot:8deg;   animation-delay:2.2s; }
+.petal:nth-child(4){ top:62%; right:7%; –rot:-9deg;  animation-delay:.7s;  font-size:14px;}
+.petal:nth-child(5){ bottom:9%; left:11%;–rot:18deg;  animation-delay:3s;   font-size:18px;}
+.petal:nth-child(6){ bottom:16%;right:12%;–rot:-15deg;animation-delay:1.9s; }
+
+/* ––––– Dividers ––––– */
+.flourish {
+display: flex; align-items: center; justify-content: center;
+gap: 12px; margin: 0 auto;
+color: var(–ink);
+}
+.flourish .line {
+height: 1px; width: 46px;
+background: linear-gradient(to var(–dir,right), transparent, var(–line-dark));
+}
+.flourish .line.l { –dir: left; }
+.flourish .sym { font-size: 14px; opacity: .55; }
+
+.sprig { text-align:center; color: var(–ink); font-size: 18px; opacity:.35; line-height:1; letter-spacing:6px; }
+
+.eyebrow {
+text-align: center;
+text-transform: uppercase;
+letter-spacing: .4em;
+font-size: 10.5px;
+font-weight: 500;
+color: var(–ink-soft);
+margin-bottom: 18px;
+padding-left: .4em;
+}
+
+/* ––––– Intro ––––– */
+.crest { text-align: center; margin-bottom: 14px; }
+.crest .ring { font-size: 28px; color: var(–ink); opacity:.6; letter-spacing:-4px; }
+
+.intro-pre {
+font-family: ‘Marck Script’, cursive;
+font-size: 30px;
+color: var(–ink);
+opacity:.65;
+text-align: center;
+line-height: 1;
+margin-bottom: 2px;
+}
+.intro-name {
+font-family: ‘Comfortaa’, cursive;
+font-weight: 600;
+font-size: clamp(34px, 11vw, 54px);
+line-height: 1.06;
+text-align: center;
+letter-spacing: -.01em;
+margin: 6px 0 10px;
+}
+.intro-sub {
+font-family: ‘Marck Script’, cursive;
+font-size: 26px;
+text-align: center;
+color: var(–ink-soft);
+margin-bottom: 26px;
+}
+
+.ornament-row { margin: 24px 0; }
+
+.body-text {
+font-family: ‘Quicksand’, sans-serif;
+font-weight: 400;
+font-size: 16.5px;
+line-height: 1.7;
+text-align: center;
+color: var(–ink-soft);
+margin-bottom: 16px;
+}
+.note {
+font-family: ‘Quicksand’, sans-serif;
+font-weight: 500;
+font-size: 15.5px;
+line-height: 1.65;
+text-align: center;
+color: var(–ink-soft);
+padding: 22px 20px;
+margin: 26px 0 30px;
+background: var(–paper-2);
+border-radius: 22px;
+}
+.note::before, .note::after {
+content: “❀”;
+color: var(–ink);
+opacity: .35;
+font-size: 16px;
+display: block;
+text-align: center;
+}
+.note::before { margin-bottom: 10px; }
+.note::after  { margin-top: 10px; }
+
+/* ––––– Buttons (soft, very rounded) ––––– */
+.btn {
+display: block;
+width: 100%;
+border: none;
+border-radius: 50px;
+background: var(–ink);
+color: var(–paper);
+font-family: ‘Quicksand’, sans-serif;
+font-weight: 500;
+font-size: 14px;
+letter-spacing: .14em;
+text-transform: uppercase;
+padding: 18px 24px;
+padding-left: calc(24px + .14em);
+cursor: pointer;
+box-shadow: 0 10px 24px -12px rgba(0,0,0,.45);
+transition: transform .18s ease, box-shadow .25s ease, opacity .25s ease;
+}
+.btn:active { transform: translateY(1px) scale(.99); box-shadow: 0 5px 14px -10px rgba(0,0,0,.4); }
+.btn.ghost {
+background: transparent;
+color: var(–ink);
+border: 1.5px solid var(–line);
+box-shadow: none;
+}
+.btn[disabled] { opacity: .25; pointer-events: none; }
+.btn-wrap { margin-top: 16px; animation: fadeIn .4s ease both; }
+
+/* ––––– Questions ––––– */
+.q-text {
+font-family: ‘Comfortaa’, cursive;
+font-weight: 500;
+font-size: clamp(21px, 5.6vw, 27px);
+line-height: 1.4;
+text-align: center;
+margin-bottom: 28px;
+color: var(–ink);
+}
+
+.field-wrap { position: relative; }
+.text-input {
+width: 100%;
+border: 1.5px solid var(–line);
+border-radius: 22px;
+background: var(–paper-2);
+font-family: ‘Quicksand’, sans-serif;
+font-weight: 500;
+font-size: 19px;
+text-align: center;
+color: var(–ink);
+padding: 17px 18px;
+outline: none;
+transition: border-color .25s ease, box-shadow .25s ease, background .25s ease;
+}
+.text-input::placeholder { color: #b3b3b3; font-weight:400; }
+.text-input:focus { border-color: var(–ink); box-shadow: 0 0 0 4px rgba(0,0,0,.05); background:#fff; }
+
+.options { display: flex; flex-direction: column; gap: 12px; }
+.option {
+display: flex;
+align-items: center;
+gap: 14px;
+border: 1.5px solid var(–line);
+border-radius: 26px;
+background: var(–paper-2);
+padding: 15px 18px;
+cursor: pointer;
+transition: border-color .22s ease, background .22s ease, transform .14s ease, box-shadow .22s ease;
+text-align: left;
+}
+.option:active { transform: scale(.99); }
+.option .mark {
+flex: none;
+width: 32px; height: 32px;
+border: 1.5px solid var(–line-dark);
+border-radius: 50%;
+display: flex; align-items: center; justify-content: center;
+font-family: ‘Quicksand’, sans-serif;
+font-weight: 500;
+font-size: 15px;
+color: var(–ink-soft);
+transition: background .22s ease, color .22s ease, border-color .22s ease;
+}
+.option .label { font-family: ‘Quicksand’, sans-serif; font-weight: 500; font-size: 16.5px; line-height: 1.35; }
+.option.selected {
+border-color: var(–ink);
+background: #fff;
+box-shadow: 0 6px 18px -12px rgba(0,0,0,.5);
+}
+.option.selected .mark { background: var(–ink); color: #fff; border-color: var(–ink); }
+
+/* states */
+.option.correct, .text-input.correct {
+border-color: var(–ok) !important;
+background: var(–ok-bg) !important;
+box-shadow: none !important;
+}
+.option.correct .mark { background: var(–ok); border-color: var(–ok); color: #fff; }
+.text-input.correct { color: var(–ok); font-weight:600; }
+
+.option.wrong, .text-input.wrong {
+border-color: var(–no) !important;
+background: var(–no-bg) !important;
+border-style: dashed !important;
+}
+.option.wrong .mark { background: var(–no); border-color: var(–no); color: #fff; }
+.text-input.wrong { color: var(–no); }
+
+.feedback {
+text-align: center;
+font-family: ‘Marck Script’, cursive;
+font-size: 22px;
+margin-top: 18px;
+min-height: 28px;
+opacity: 0;
+transform: translateY(-4px);
+transition: opacity .3s ease, transform .3s ease;
+}
+.feedback.show { opacity: 1; transform: translateY(0); }
+.feedback.try { color: var(–no); }
+.feedback.win { color: var(–ok); }
+.feedback .ic { font-family:‘Quicksand’,sans-serif; display:inline-block; margin-right:6px; opacity:.6; font-size:15px; }
+
+.locked { pointer-events: none; }
+
+/* ––––– Finish ––––– */
+.finish-script {
+font-family: ‘Marck Script’, cursive;
+font-size: 38px;
+color: var(–ink);
+opacity:.7;
+text-align: center;
+line-height: 1;
+margin-bottom: 4px;
+}
+.finish-title {
+font-family: ‘Comfortaa’, cursive;
+font-weight: 600;
+font-size: clamp(30px, 8.5vw, 46px);
+line-height: 1.12;
+text-align: center;
+margin-bottom: 8px;
+}
+.location-card {
+border: 1.5px solid var(–line);
+border-radius: 28px;
+padding: 32px 24px 28px;
+text-align: center;
+margin-top: 28px;
+position: relative;
+background: var(–paper-2);
+box-shadow: 0 16px 36px -24px rgba(0,0,0,.4);
+}
+.location-card .tag {
+position: absolute; top: -12px; left: 50%; transform: translateX(-50%);
+background: var(–paper); padding: 3px 18px;
+border-radius: 30px;
+border: 1.5px solid var(–line);
+text-transform: uppercase; letter-spacing: .26em; font-size: 9.5px;
+padding-left: calc(18px + .26em);
+color: var(–ink-soft);
+font-weight:500;
+}
+.location-card .pin { font-size: 22px; color: var(–ink); opacity:.55; margin-bottom: 8px; }
+.location-card .addr {
+font-family: ‘Comfortaa’, cursive;
+font-weight: 500;
+font-size: 19px;
+line-height: 1.5;
+margin-bottom: 18px;
+color: var(–ink);
+}
+.location-card .time-row {
+display:flex; align-items:center; justify-content:center; gap:12px;
+}
+.location-card .time-row .ln { height:1px; width:30px; background:var(–line-dark); }
+.location-card .time {
+font-family: ‘Comfortaa’, cursive;
+font-weight: 600;
+font-size: 24px;
+letter-spacing:.02em;
+}
+.location-card .time small {
+display:block; font-family:‘Quicksand’,sans-serif; font-weight:500;
+font-size:9px; letter-spacing:.28em; color:var(–ink-soft);
+text-transform:uppercase; margin-bottom:3px; padding-left:.28em;
+}
+
+.heart-line { text-align:center; color:var(–ink); opacity:.35; margin-top:26px; font-size:15px; letter-spacing:8px; }
+</style>
+
+</head>
+<body>
+<div class="petals" aria-hidden="true">
+  <span class="petal">❀</span>
+  <span class="petal">✿</span>
+  <span class="petal">❀</span>
+  <span class="petal">❁</span>
+  <span class="petal">✿</span>
+  <span class="petal">❀</span>
+</div>
+
+<div class="stage">
+
+  <!-- INTRO -->
+
+  <section class="screen active" id="intro">
+    <div class="crest"><span class="ring">⚭</span></div>
+    <div class="flourish"><span class="line l"></span><span class="sym">❀</span><span class="line"></span></div>
+    <p class="eyebrow" style="margin-top:16px;">Девичник</p>
+    <p class="intro-pre">для нашей</p>
+    <h1 class="intro-name">Дарьи<br>Романенко</h1>
+    <p class="intro-sub">(Шпигель)</p>
+
+```
+<div class="flourish ornament-row"><span class="line l"></span><span class="sym">❦</span><span class="line"></span></div>
+
+<p class="body-text">
+  Дорогая Дашуля! Прежде чем праздник начнётся, тебя ждёт небольшое испытание —
+  проверим, как хорошо ты знаешь своего жениха.
+</p>
+<p class="body-text">
+  Пройдёшь тест до конца — узнаешь адрес и время первой локации.
+</p>
+<p class="note">
+  Все правильные ответы давал сам жених.<br>
+  А если вдруг застрянешь — смело зови на помощь подружек.
+</p>
+<button class="btn" onclick="startTest()">Начать тест</button>
+<div class="sprig" style="margin-top:26px;">❀ ❦ ❀</div>
+```
+
+  </section>
+
+  <!-- QUESTION -->
+
+  <section class="screen" id="question">
+    <div class="flourish"><span class="line l"></span><span class="sym">✿</span><span class="line"></span></div>
+    <h2 class="q-text" id="qText" style="margin-top:24px;"></h2>
+    <div id="qBody"></div>
+    <div class="feedback" id="feedback"></div>
+    <div class="btn-wrap" id="answerWrap">
+      <button class="btn" id="answerBtn" disabled onclick="checkAnswer()">Ответить</button>
+    </div>
+    <div class="btn-wrap" id="nextWrap" style="display:none;">
+      <button class="btn" onclick="nextQuestion()">Далее</button>
+    </div>
+  </section>
+
+  <!-- FINISH -->
+
+  <section class="screen" id="finish">
+    <div class="crest"><span class="ring">⚭</span></div>
+    <p class="finish-script">браво,</p>
+    <h1 class="finish-title">ты знаешь его<br>как никто</h1>
+    <div class="flourish ornament-row"><span class="line l"></span><span class="sym">❦</span><span class="line"></span></div>
+    <p class="body-text">
+      Ни одного вопроса мимо — ты ответила на всё и доказала, что знаешь своего
+      жениха до мельчайших деталей. Стас может быть спокоен: ты его настоящая команда.
+      А теперь — пора праздновать!
+    </p>
+    <div class="location-card">
+      <span class="tag">Первая локация</span>
+      <div class="pin">⚲</div>
+      <p class="addr">г. Пермь,<br>ул. Куйбышева, д. 50А,<br>оф. 605а</p>
+      <div class="time-row">
+        <span class="ln"></span>
+        <span class="time"><small>Время</small>16:30</span>
+        <span class="ln"></span>
+      </div>
+    </div>
+    <div class="heart-line">❀ ❦ ❀</div>
+  </section>
+
+</div>
+
+<script>
+const questions = [
+  { type:"text",   q:"Фамилия, имя и отчество жениха", answer:"шпигель станислав дмитриевич", placeholder:"Введи ответ" },
+  { type:"choice", q:"Какая самая любимая еда у жениха?", options:["Мороженое","Бургер","Пицца","Сосиски"], answer:"Пицца" },
+  { type:"choice", q:"Самое любимое заведение жениха", options:["ПокеРамен","Смоки Дог","Новопомодоро","Особняк"], answer:"Смоки Дог" },
+  { type:"choice", q:"Как чаще всего невеста называет жениха?", options:["Бубсик","Зая","Мася","Стасюша"], answer:"Стасюша" },
+  { type:"choice", q:"Что больше всего жених любит делать в выходные?", options:["Пить","Зарабатывать деньги","Гулять","Проводить время дома с любимой"], answer:"Пить" },
+  { type:"text",   q:"Какой размер обуви у жениха?", answer:"43", placeholder:"Укажи число" },
+  { type:"text",   q:"Сколько лет отцу жениха?", answer:"50", placeholder:"Укажи число" },
+  { type:"text",   q:"Какое первое животное было у жениха и как его звали? (вид животного и имя, без знаков препинания)", answer:"кот жирик", placeholder:"Введи ответ" },
+  { type:"text",   q:"Сколько детей хочет жених?", answer:"2", placeholder:"Укажи число" },
+  { type:"text",   q:"Где было первое свидание? Укажи название локации", answer:"точка", placeholder:"Введи ответ" },
+  { type:"text",   q:"В какую страну/город вы отправились вместе в первый раз?", answer:"екатеринбург", placeholder:"Введи ответ" },
+  { type:"choice", q:"Самая любимая вещь в гардеробе жениха?", options:["Черное худи","Серые джинсы","Футболка КК","Форсы"], answer:"Черное худи" },
+  { type:"text",   q:"Любимый алкогольный напиток жениха?", answer:"пиво", placeholder:"Введи ответ" },
+  { type:"text",   q:"В какой школе учился жених?", answer:"76", placeholder:"Укажи число" },
+  { type:"text",   q:"В каком знаке зодиака находится асцендент жениха?", answer:"рыбы", placeholder:"Введи ответ" }
+];
+
+let current = 0;
+let selectedOption = null;
+let solved = false;
+
+const qText = document.getElementById('qText');
+const qBody = document.getElementById('qBody');
+const feedback = document.getElementById('feedback');
+const answerBtn = document.getElementById('answerBtn');
+const answerWrap = document.getElementById('answerWrap');
+const nextWrap = document.getElementById('nextWrap');
+
+function show(id){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function startTest(){
+  current = 0;
+  renderQuestion();
+  show('question');
+}
+
+function norm(s){
+  return s.toLowerCase().replace(/ё/g,'е').replace(/\s+/g,' ').trim();
+}
+
+function renderQuestion(){
+  const item = questions[current];
+  solved = false;
+  selectedOption = null;
+  feedback.className = 'feedback';
+  feedback.textContent = '';
+  answerWrap.style.display = 'block';
+  nextWrap.style.display = 'none';
+  answerBtn.disabled = true;
+
+  qText.textContent = item.q;
+
+  if(item.type === 'text'){
+    qBody.innerHTML = '<div class="field-wrap"><input type="text" class="text-input" id="textInput" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"></div>';
+    const input = document.getElementById('textInput');
+    input.placeholder = item.placeholder || 'Введи ответ';
+    input.addEventListener('input', ()=>{
+      answerBtn.disabled = input.value.trim() === '';
+      input.classList.remove('wrong');
+      if(feedback.classList.contains('try')){ feedback.className='feedback'; feedback.textContent=''; }
+    });
+    input.addEventListener('keydown', e=>{
+      if(e.key === 'Enter' && !answerBtn.disabled && !solved) checkAnswer();
+    });
+  } else {
+    const letters = ['а','б','в','г','д'];
+    let html = '<div class="options">';
+    item.options.forEach((opt,i)=>{
+      html += '<div class="option" data-val="'+opt.replace(/"/g,'&quot;')+'" onclick="selectOption(this)">'
+            +   '<span class="mark">'+letters[i]+'</span>'
+            +   '<span class="label">'+opt+'</span>'
+            + '</div>';
+    });
+    html += '</div>';
+    qBody.innerHTML = html;
+  }
+}
+
+function selectOption(el){
+  if(solved) return;
+  document.querySelectorAll('.option').forEach(o=>o.classList.remove('selected','wrong'));
+  el.classList.add('selected');
+  selectedOption = el;
+  answerBtn.disabled = false;
+  if(feedback.classList.contains('try')){ feedback.className='feedback'; feedback.textContent=''; }
+}
+
+function checkAnswer(){
+  if(solved) return;
+  const item = questions[current];
+  let correct = false;
+  let target = null;
+
+  if(item.type === 'text'){
+    const input = document.getElementById('textInput');
+    correct = norm(input.value) === norm(item.answer);
+    target = input;
+  } else {
+    if(!selectedOption) return;
+    correct = norm(selectedOption.dataset.val) === norm(item.answer);
+    target = selectedOption;
+  }
+
+  if(correct){
+    solved = true;
+    target.classList.remove('wrong');
+    target.classList.add('correct');
+    if(item.type === 'text') target.readOnly = true;
+    document.querySelectorAll('.option').forEach(o=>o.classList.add('locked'));
+    feedback.className = 'feedback show win';
+    feedback.innerHTML = '<span class="ic">❀</span>Верно!';
+    answerWrap.style.display = 'none';
+    nextWrap.style.display = 'block';
+  } else {
+    target.classList.add('wrong');
+    feedback.className = 'feedback show try';
+    feedback.innerHTML = '<span class="ic">❧</span>Попробуй ещё';
+  }
+}
+
+function nextQuestion(){
+  current++;
+  if(current >= questions.length){
+    show('finish');
+  } else {
+    renderQuestion();
+  }
+}
+</script>
+
+</body>
+</html>
